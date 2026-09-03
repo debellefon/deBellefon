@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Cette page est déjà la version anglaise : on mémorise le choix
+    // pour que l'auto-détection ne redirige plus l'utilisateur.
+    (function () {
+      try { localStorage.setItem('site-lang', 'en'); } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Essentiel — Académie de Bellefon</title>
+  <title>Essential — Academie de Bellefon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -67,10 +74,18 @@
 
     .nav-logo-line + .nav-logo-line { margin-left: 0.3em; }
 
+    /* Groupe gauche du bandeau : nom + signature, indépendant du menu de droite.
+       La position de la signature ne dépend ainsi plus de la largeur du menu
+       (qui varie selon la langue), ce qui évite le décalage FR/EN. */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
     .nav-signature {
       display: inline-flex;
       align-items: center;
-      margin-left: -30rem;
     }
 
     .nav-signature-img {
@@ -536,6 +551,12 @@
         letter-spacing: 0.14em;
       }
       .nav-logo-line + .nav-logo-line { margin-left: 0; }
+      /* En mobile, on annule le groupement : nav-logo et nav-signature
+         redeviennent des enfants flex directs de <nav>, pilotés par order,
+         exactement comme avant (vue mobile inchangée). */
+      .nav-left {
+        display: contents;
+      }
       .nav-signature {
         margin-left: 0;
         order: 2;
@@ -700,41 +721,44 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="index.html"><span class="nav-logo-line">Académie</span><span class="nav-logo-line">de Bellefon</span></a>
-  <a class="nav-signature" href="index.html" aria-label="Retour à l'accueil"><img class="nav-signature-img" src="signature_Transparent.png" alt="Signature E. de Bellefon" /></a>
+  <div class="nav-left">
+    <a class="nav-logo" href="index.html"><span class="nav-logo-line">Academie</span><span class="nav-logo-line">de Bellefon</span></a>
+    <a class="nav-signature" href="index.html" aria-label="Back to homepage"><img class="nav-signature-img" src="../signature_Transparent.png" alt="E. de Bellefon signature" /></a>
+  </div>
   <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" />
-  <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
+  <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
     <span></span>
     <span></span>
     <span></span>
   </label>
   <ul class="nav-links">
-    <li><a href="formations.html" class="active">Formations</a></li>
-    <li><a href="rdv.html">Prendre RDV</a></li>
+    <li><a href="formations.html" class="active">Trainings</a></li>
+    <li><a href="rdv.html">Book an appointment</a></li>
+    <li><a href="../mobilite.html" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a></li>
   </ul>
 </nav>
 
 <!-- HERO NIVEAU -->
 <section class="niveau-hero" onclick="scrollToModules(event)" style="--niveau-color: var(--lvl1)">
   <div class="niveau-hero-inner">
-  <p class="breadcrumb"><a href="formations.html">← Retour aux formations</a></p>
+  <p class="breadcrumb"><a href="formations.html">← Back to trainings</a></p>
   <div class="niveau-hero-top">
   <div class="niveau-hero-header">
     <div class="niveau-hero-title-row">
       <span class="niveau-hero-dot" aria-hidden="true"></span>
-      <h1>Essentiel</h1>
+      <h1>Essential</h1>
     </div>
-    <p class="niveau-hero-sub">Le mouvement au service du confort. Soulager et prévenir les faux mouvements du quotidien.</p>
+    <p class="niveau-hero-sub">Movement in service of comfort. Relieve and prevent everyday strain.</p>
   </div>
   <div class="progression-rail">
-    <a class="rail-step active" href="mobilite.html"><span class="rail-dot" style="background:var(--lvl1)"></span>Essentiel</a>
-    <a class="rail-step" href="efficacite.html"><span class="rail-dot" style="background:var(--lvl3)"></span>Efficacité</a>
+    <a class="rail-step active" href="mobilite.html"><span class="rail-dot" style="background:var(--lvl1)"></span>Essential</a>
+    <a class="rail-step" href="efficacite.html"><span class="rail-dot" style="background:var(--lvl3)"></span>Efficiency</a>
     <a class="rail-step" href="expertise.html"><span class="rail-dot" style="background:var(--lvl5)"></span>Expertise</a>
   </div>
   </div>
   </div>
   <div class="niveau-banner">
-    <img src="mobilite-photo.jpg" alt="Séance Essentiel — Académie de Bellefon" />
+    <img src="../mobilite-photo.jpg" alt="Essential session — Academie de Bellefon" />
   </div>
 </section>
 
@@ -742,34 +766,34 @@
 <section class="niveau" id="modules" style="--niveau-color: var(--lvl1)">
   <div class="formations-grid">
     <div class="formation-card">
-      <span class="formation-tag">Fondamentaux</span>
-      <div class="formation-name">Éveil Articulaire et Isolation</div>
-      <p class="formation-desc">Mobilité isolée des cervicales, des omoplates, des hanches et du tronc pour préparer le corps au mouvement.</p>
+      <span class="formation-tag">Fundamentals</span>
+      <div class="formation-name">Joint Awakening & Isolation</div>
+      <p class="formation-desc">Isolated mobility of the neck, shoulder blades, hips and trunk to prepare the body for movement.</p>
     </div>
     <div class="formation-card">
-      <span class="formation-tag">Fondamentaux</span>
-      <div class="formation-name">Engagement Musculaire de Base</div>
-      <p class="formation-desc">Initiation à des exercices élémentaires utilisés par les coachs comme la montée de genoux, talons-fesses, dos-creux dos-rond.</p>
+      <span class="formation-tag">Fundamentals</span>
+      <div class="formation-name">Basic Muscular Engagement</div>
+      <p class="formation-desc">Introduction to fundamental exercises used by coaches, such as high knees, heel flicks, and cat-cow spine movements.</p>
     </div>
     <div class="formation-card">
-      <span class="formation-tag">Fondamentaux</span>
-      <div class="formation-name">Coordination Initiale</div>
-      <p class="formation-desc">Recrutement simultané de structures différentes, avec un gainage contrôlé du tronc.</p>
+      <span class="formation-tag">Fundamentals</span>
+      <div class="formation-name">Initial Coordination</div>
+      <p class="formation-desc">Simultaneous recruitment of different structures, with controlled trunk bracing.</p>
     </div>
     <div class="formation-card">
-      <span class="formation-tag">Intégration</span>
-      <div class="formation-name">Fondations du Squat</div>
-      <p class="formation-desc">10 répétitions sollicitant la mobilité des chevilles, des genoux, des hanches et du bas du dos.</p>
+      <span class="formation-tag">Integration</span>
+      <div class="formation-name">Squat Foundations</div>
+      <p class="formation-desc">10 repetitions engaging ankle, knee, hip and lower-back mobility.</p>
     </div>
     <div class="formation-card">
-      <span class="formation-tag">Intégration</span>
-      <div class="formation-name">Gainage Dynamique et Stabilité</div>
-      <p class="formation-desc">Introduction de la planche, des fentes avec maintien (5 répétitions) et des pompes sur les genoux.</p>
+      <span class="formation-tag">Integration</span>
+      <div class="formation-name">Dynamic Bracing & Stability</div>
+      <p class="formation-desc">Introduction to the plank, held lunges (5 repetitions) and knee push-ups.</p>
     </div>
     <div class="formation-card">
-      <span class="formation-tag">Intégration</span>
-      <div class="formation-name">Introduction à la Dissociation</div>
-      <p class="formation-desc">Utilisation du Deadlift et des éléments Pilates pour séparer le travail du bas et du haut du corps, complété par les rites tibétains.</p>
+      <span class="formation-tag">Integration</span>
+      <div class="formation-name">Introduction to Dissociation</div>
+      <p class="formation-desc">Use of the deadlift and Pilates elements to separate lower- and upper-body work, complemented by the Tibetan rites.</p>
     </div>
   </div>
 </section>
@@ -778,25 +802,25 @@
 <div class="niveau-pagination">
   <span></span>
   <a class="next" href="efficacite.html">
-    <span class="pag-label">Suivant →</span>
-    <span class="pag-title">Efficacité</span>
+    <span class="pag-label">Next →</span>
+    <span class="pag-title">Efficiency</span>
   </a>
 </div>
 
 <!-- CTA -->
 <section class="cta-formations">
-  <h2>Une progression, un accompagnement</h2>
-  <p>Chaque formation est encadrée pour respecter votre niveau et vous faire progresser en toute sécurité.</p>
-  <button type="button" class="btn-primary js-open-contact">Nous contacter</button>
+  <h2>A progression, a real partnership</h2>
+  <p>Every training is supervised to respect your level and help you progress safely.</p>
+  <button type="button" class="btn-primary js-open-contact">Contact us</button>
 </section>
 
 <!-- MODAL CONTACT -->
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
   <div class="modal-box">
-    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Fermer">&times;</button>
+    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Close">&times;</button>
     <p class="modal-label">Contact</p>
-    <h3 class="modal-title" id="contact-modal-title">Posez-nous vos questions</h3>
-    <p class="modal-text">SMS, Whatsapp ou simplement un appel</p>
+    <h3 class="modal-title" id="contact-modal-title">Ask us</h3>
+    <p class="modal-text">SMS, WhatsApp, or simply a call</p>
     <a class="modal-phone" href="tel:+33621900888">
       <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
       +33 6 21 90 08 88
@@ -806,9 +830,9 @@
 
 <!-- FOOTER -->
 <footer>
-  <a class="footer-logo" href="mobilite.html"> Académie de Bellefon </a>
+  <a class="footer-logo" href="mobilite.html"> Academie de Bellefon </a>
   <span class="footer-logo"> Étretat . Paris . Nice </span>
-  <span class="footer-copy">© 2026 · Tous droits réservés</span>
+  <span class="footer-copy">© 2026 · All rights reserved</span>
 </footer>
 
 <script>

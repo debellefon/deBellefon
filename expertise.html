@@ -1,9 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Cette page est déjà la version anglaise : on mémorise le choix
+    // pour que l'auto-détection ne redirige plus l'utilisateur.
+    (function () {
+      try { localStorage.setItem('site-lang', 'en'); } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Expertise — Académie de Bellefon</title>
+  <title>Expertise — Academie de Bellefon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -67,10 +74,18 @@
 
     .nav-logo-line + .nav-logo-line { margin-left: 0.3em; }
 
+    /* Groupe gauche du bandeau : nom + signature, indépendant du menu de droite.
+       La position de la signature ne dépend ainsi plus de la largeur du menu
+       (qui varie selon la langue), ce qui évite le décalage FR/EN. */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
     .nav-signature {
       display: inline-flex;
       align-items: center;
-      margin-left: -30rem;
     }
 
     .nav-signature-img {
@@ -537,6 +552,12 @@
         letter-spacing: 0.14em;
       }
       .nav-logo-line + .nav-logo-line { margin-left: 0; }
+      /* En mobile, on annule le groupement : nav-logo et nav-signature
+         redeviennent des enfants flex directs de <nav>, pilotés par order,
+         exactement comme avant (vue mobile inchangée). */
+      .nav-left {
+        display: contents;
+      }
       .nav-signature {
         margin-left: 0;
         order: 2;
@@ -701,41 +722,44 @@
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="index.html"><span class="nav-logo-line">Académie</span><span class="nav-logo-line">de Bellefon</span></a>
-  <a class="nav-signature" href="index.html" aria-label="Retour à l'accueil"><img class="nav-signature-img" src="signature_Transparent.png" alt="Signature E. de Bellefon" /></a>
+  <div class="nav-left">
+    <a class="nav-logo" href="index.html"><span class="nav-logo-line">Academie</span><span class="nav-logo-line">de Bellefon</span></a>
+    <a class="nav-signature" href="index.html" aria-label="Back to homepage"><img class="nav-signature-img" src="../signature_Transparent.png" alt="E. de Bellefon signature" /></a>
+  </div>
   <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" />
-  <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
+  <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
     <span></span>
     <span></span>
     <span></span>
   </label>
   <ul class="nav-links">
-    <li><a href="formations.html" class="active">Formations</a></li>
-    <li><a href="rdv.html">Prendre RDV</a></li>
+    <li><a href="formations.html" class="active">Trainings</a></li>
+    <li><a href="rdv.html">Book an appointment</a></li>
+    <li><a href="../expertise.html" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a></li>
   </ul>
 </nav>
 
 <!-- HERO NIVEAU -->
 <section class="niveau-hero" onclick="scrollToModules(event)" style="--niveau-color: var(--lvl5)">
   <div class="niveau-hero-inner">
-  <p class="breadcrumb"><a href="formations.html">← Retour aux formations</a></p>
+  <p class="breadcrumb"><a href="formations.html">← Back to trainings</a></p>
   <div class="niveau-hero-top">
   <div class="niveau-hero-header">
     <div class="niveau-hero-title-row">
       <span class="niveau-hero-dot" aria-hidden="true"></span>
       <h1>Expertise</h1>
     </div>
-    <p class="niveau-hero-sub">Spécialisation & Polyvalence. Pour les athlètes pro et les esthètes en quête du beau geste.</p>
+    <p class="niveau-hero-sub">Specialisation & versatility. For pro athletes and connoisseurs of fine movement.</p>
   </div>
   <div class="progression-rail">
-    <a class="rail-step" href="mobilite.html"><span class="rail-dot" style="background:var(--lvl1)"></span>Essentiel</a>
-    <a class="rail-step" href="efficacite.html"><span class="rail-dot" style="background:var(--lvl3)"></span>Efficacité</a>
+    <a class="rail-step" href="mobilite.html"><span class="rail-dot" style="background:var(--lvl1)"></span>Essential</a>
+    <a class="rail-step" href="efficacite.html"><span class="rail-dot" style="background:var(--lvl3)"></span>Efficiency</a>
     <a class="rail-step active" href="expertise.html"><span class="rail-dot" style="background:var(--lvl5)"></span>Expertise</a>
   </div>
   </div>
   </div>
   <div class="niveau-banner">
-    <img src="expertise-photo.jpg" alt="Séance experte — Académie de Bellefon" />
+    <img src="../expertise-photo.jpg" alt="Expert session — Academie de Bellefon" />
   </div>
 </section>
 
@@ -744,33 +768,33 @@
   <div class="formations-grid">
     <div class="formation-card">
       <span class="formation-tag">Expert</span>
-      <div class="formation-name">Course à Pied Haute Intensité</div>
-      <p class="formation-desc">Accompagnement et préparation spécifique des courses de fond : 10km, semi, marathon, trail et ultra. </p>
+      <div class="formation-name">High-Intensity Running</div>
+      <p class="formation-desc">Dedicated support and preparation for distance events: 10K, half marathon, marathon, trail and ultra. </p>
     </div>
     <div class="formation-card">
       <span class="formation-tag">Expert</span>
-      <div class="formation-name">Force et Mobilité intense</div>
-      <p class="formation-desc">Musculation intense. Maîtrise des grands écarts, souplesse du dos et des épaules. </p>
+      <div class="formation-name">Intense Strength & Mobility</div>
+      <p class="formation-desc">Intense strength training. Mastery of the splits, back and shoulder flexibility. </p>
     </div>
     <div class="formation-card">
       <span class="formation-tag">Expert</span>
       <div class="formation-name">Suspension (Hanging)</div>
-      <p class="formation-desc">Drapeau, Front Lever, Back Lever, Skin the Cat, Iron Cross, One-arm Pull Up.</p>
+      <p class="formation-desc">Human flag, Front Lever, Back Lever, Skin the Cat, Iron Cross, One-arm Pull-Up.</p>
     </div>
     <div class="formation-card">
       <span class="formation-tag">Expert</span>
-      <div class="formation-name"> Équilibre (Hand Balancing) </div>
-      <p class="formation-desc"> Marche sur les mains (Crossfit), HSPU (Calisthenics), et équilibres statiques complexes (Circus): One-arm, Mexican Handstand, etc...</p>
+      <div class="formation-name"> Balance (Hand Balancing) </div>
+      <p class="formation-desc"> Handstand walking (CrossFit), HSPU (Calisthenics), and complex static balances (Circus): one-arm, Mexican handstand, etc.</p>
     </div>
     <div class="formation-card">
       <span class="formation-tag">Expert</span>
-      <div class="formation-name">Acrobaties</div>
+      <div class="formation-name">Acrobatics</div>
       <p class="formation-desc">Flips, Tricking, Cliff Diving.</p>
     </div>
     <div class="formation-card">
       <span class="formation-tag">Expert</span>
       <div class="formation-name">Powermoves</div>
-      <p class="formation-desc"> Mouvements inertiels issus du monde du breakdance : Headspin, Coupole, Swipe, Flare, AirFlare, etc...</p>
+      <p class="formation-desc"> Inertial movements from the world of breakdance: Headspin, Coupole, Swipe, Flare, AirFlare, etc.</p>
     </div>
   </div>
 </section>
@@ -778,26 +802,26 @@
 <!-- PAGINATION -->
 <div class="niveau-pagination">
   <a class="prev" href="efficacite.html">
-    <span class="pag-label">← Précédent</span>
-    <span class="pag-title">Efficacité</span>
+    <span class="pag-label">← Previous</span>
+    <span class="pag-title">Efficiency</span>
   </a>
   <span></span>
 </div>
 
 <!-- CTA -->
 <section class="cta-formations">
-  <h2>Une progression, un accompagnement</h2>
-  <p>Chaque formation est encadrée pour respecter votre niveau et vous faire progresser en toute sécurité.</p>
-  <button type="button" class="btn-primary js-open-contact">Nous contacter</button>
+  <h2>A progression, a real partnership</h2>
+  <p>Every training is supervised to respect your level and help you progress safely.</p>
+  <button type="button" class="btn-primary js-open-contact">Contact us</button>
 </section>
 
 <!-- MODAL CONTACT -->
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
   <div class="modal-box">
-    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Fermer">&times;</button>
+    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Close">&times;</button>
     <p class="modal-label">Contact</p>
-    <h3 class="modal-title" id="contact-modal-title">Posez-nous vos questions</h3>
-    <p class="modal-text">SMS, Whatsapp ou simplement un appel</p>
+    <h3 class="modal-title" id="contact-modal-title">Ask us</h3>
+    <p class="modal-text">SMS, WhatsApp, or simply a call</p>
     <a class="modal-phone" href="tel:+33621900888">
       <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
       +33 6 21 90 08 88
@@ -807,9 +831,9 @@
 
 <!-- FOOTER -->
 <footer>
-  <a class="footer-logo" href="expertise.html"> Académie de Bellefon </a>
+  <a class="footer-logo" href="expertise.html"> Academie de Bellefon </a>
   <span class="footer-logo"> Étretat . Paris . Nice </span>
-  <span class="footer-copy">© 2026 · Tous droits réservés</span>
+  <span class="footer-copy">© 2026 · All rights reserved</span>
 </footer>
 
 <script>
