@@ -1,16 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <script>
-    // Cette page est déjà la version anglaise : on mémorise le choix
-    // pour que l'auto-détection ne redirige plus l'utilisateur.
+    // Détection de langue : si le visiteur n'a jamais choisi et que son
+    // navigateur n'est pas configuré en français, on propose la version EN.
     (function () {
-      try { localStorage.setItem('site-lang', 'en'); } catch (e) {}
+      try {
+        var stored = localStorage.getItem('site-lang');
+        if (stored === 'en') {
+          window.location.replace('en/formations.html');
+          return;
+        }
+        if (!stored) {
+          var lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+          if (lang && lang.indexOf('fr') !== 0) {
+            localStorage.setItem('site-lang', 'en');
+            window.location.replace('en/formations.html');
+          }
+        }
+      } catch (e) { /* localStorage indisponible : on reste en FR */ }
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trainings — Academie de Bellefon</title>
+  <title>Formations — Académie de Bellefon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -761,32 +774,32 @@
 <!-- NAV -->
 <nav>
   <div class="nav-left">
-    <a class="nav-logo" href="index.html"><span class="nav-logo-line">Academie</span><span class="nav-logo-line">de Bellefon</span></a>
-    <a class="nav-signature" href="index.html" aria-label="Back to homepage"><img class="nav-signature-img" src="../signature_Transparent.png" alt="E. de Bellefon signature" /></a>
+    <a class="nav-logo" href="index.html"><span class="nav-logo-line">Académie</span><span class="nav-logo-line">de Bellefon</span></a>
+    <a class="nav-signature" href="index.html" aria-label="Retour à l'accueil"><img class="nav-signature-img" src="signature_Transparent.png" alt="Signature E. de Bellefon" /></a>
   </div>
   <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" />
-  <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
+  <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
     <span></span>
     <span></span>
     <span></span>
   </label>
   <ul class="nav-links">
-    <li><a href="formations.html" class="active">Trainings</a></li>
-    <li><a href="rdv.html">Book an appointment</a></li>
-    <li><a href="../formations.html" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a></li>
+    <li><a href="formations.html" class="active">Formations</a></li>
+    <li><a href="rdv.html">Prendre RDV</a></li>
+    <li><a href="en/formations.html" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}">EN</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero-formations" onclick="window.location.href='index.html'">
-  <p class="hero-eyebrow-top">Trainings</p>
+  <p class="hero-eyebrow-top">Formations</p>
   <h1 class="hero-formations-title">
-    <span>Your Plan.</span>
-    <span>Your Progress.</span>
-    <span>Your Story.</span>
+    <span>Votre Plan.</span>
+    <span>Votre Progression.</span>
+    <span>Votre Histoire.</span>
   </h1>
   <p class="hero-formations-sub">
-    From functional mobility to athletic expertise. Choose a plan to meet the physical demands of your goals. 
+    De la mobilité fonctionnelle à l'expertise athlétique. Choisissez un plan pour atteindre l'exigence physique de vos projets. 
   </p>
 </section>
 
@@ -795,32 +808,32 @@
   <div class="niveaux-timeline">
     <a class="niveau-tile" href="mobilite.html" style="--niveau-color: var(--lvl1)">
       <span class="niveau-tile-content">
-        <h3>Essential</h3>
-        <p>Movement in service of comfort. Relieve and prevent everyday strain. </p>
+        <h3>Essentiel</h3>
+        <p>Le mouvement au service du confort. Soulager et prévenir les faux mouvements du quotidien. </p>
         <span class="niveau-tile-count">6 modules</span>
-        <span class="niveau-tile-cta">Discover <span class="arrow">→</span></span>
+        <span class="niveau-tile-cta">Découvrir <span class="arrow">→</span></span>
       </span>
-      <span class="niveau-tile-photo"><img src="../mobilite-photo.jpg" alt="Essential" /></span>
+      <span class="niveau-tile-photo"><img src="mobilite-photo.jpg" alt="Mobilité" /></span>
     </a>
     <span class="timeline-connector" aria-hidden="true">›</span>
     <a class="niveau-tile" href="efficacite.html" style="--niveau-color: var(--lvl3)">
       <span class="niveau-tile-content">
-        <h3>Efficiency</h3>
-        <p>The pleasure of feeling at ease in effort. Performance with full confidence. </p>
+        <h3>Efficacité</h3>
+        <p>Le plaisir d'être à l'aise dans l'effort. La performance en toute confiance. </p>
         <span class="niveau-tile-count">6 modules</span>
-        <span class="niveau-tile-cta">Discover <span class="arrow">→</span></span>
+        <span class="niveau-tile-cta">Découvrir <span class="arrow">→</span></span>
       </span>
-      <span class="niveau-tile-photo"><img src="../efficacite-photo.jpg" alt="Efficiency" /></span>
+      <span class="niveau-tile-photo"><img src="efficacite-photo.jpg" alt="Efficacité" /></span>
     </a>
     <span class="timeline-connector" aria-hidden="true">›</span>
     <a class="niveau-tile" href="expertise.html" style="--niveau-color: var(--lvl5)">
       <span class="niveau-tile-content">
         <h3>Expertise</h3>
-        <p>Specialisation & versatility. For pro athletes and connoisseurs of fine movement.</p>
+        <p>Spécialisation & Polyvalence. Pour les athlètes pro et les esthètes en quête du beau geste.</p>
         <span class="niveau-tile-count">6 modules</span>
-        <span class="niveau-tile-cta">Discover <span class="arrow">→</span></span>
+        <span class="niveau-tile-cta">Découvrir <span class="arrow">→</span></span>
       </span>
-      <span class="niveau-tile-photo"><img src="../expertise-photo.jpg" alt="Expertise" /></span>
+      <span class="niveau-tile-photo"><img src="expertise-photo.jpg" alt="Expertise" /></span>
     </a>
   </div>
 </section>
@@ -828,20 +841,20 @@
 <!-- CTA -->
 <section class="cta-formations">
   <h2 class="cta-formations-title">
-    <span>A progression,</span>
-    <span>a real partnership</span>
+    <span>Une progression,</span>
+    <span>un accompagnement</span>
   </h2>
-  <p>Every training is supervised to respect your level and help you progress safely.</p>
-  <button type="button" class="btn-primary js-open-contact">Contact us</button>
+  <p>Chaque formation est encadrée pour respecter votre niveau et vous faire progresser en toute sécurité.</p>
+  <button type="button" class="btn-primary js-open-contact">Nous contacter</button>
 </section>
 
 <!-- MODAL CONTACT -->
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
   <div class="modal-box">
-    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Close">&times;</button>
+    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Fermer">&times;</button>
     <p class="modal-label">Contact</p>
-    <h3 class="modal-title" id="contact-modal-title">Ask us</h3>
-    <p class="modal-text">SMS, WhatsApp, or simply a call</p>
+    <h3 class="modal-title" id="contact-modal-title">Posez-nous vos questions</h3>
+    <p class="modal-text">SMS, Whatsapp ou simplement un appel</p>
     <a class="modal-phone" href="tel:+33621900888">
       <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
       +33 6 21 90 08 88
@@ -851,9 +864,9 @@
 
 <!-- FOOTER -->
 <footer>
-  <a class="footer-logo" href="formations.html"> Academie de Bellefon </a>
+  <a class="footer-logo" href="formations.html"> Académie de Bellefon </a>
   <span class="footer-logo"> Étretat . Paris . Nice </span>
-  <span class="footer-copy">© 2026 · All rights reserved</span>
+  <span class="footer-copy">© 2026 · Tous droits réservés</span>
 </footer>
 
 <script>

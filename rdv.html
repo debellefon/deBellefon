@@ -1,12 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <script>
-    // Cette page est déjà la version anglaise : on mémorise le choix
-    // pour que l'auto-détection ne redirige plus l'utilisateur.
+    // Détection de langue : si le visiteur n'a jamais choisi et que son
+    // navigateur n'est pas configuré en français, on propose la version EN.
     (function () {
-      try { localStorage.setItem('site-lang', 'en'); } catch (e) {}
+      try {
+        var stored = localStorage.getItem('site-lang');
+        if (stored === 'en') {
+          window.location.replace('en/rdv.html');
+          return;
+        }
+        if (!stored) {
+          var lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+          if (lang && lang.indexOf('fr') !== 0) {
+            localStorage.setItem('site-lang', 'en');
+            window.location.replace('en/rdv.html');
+          }
+        }
+      } catch (e) { /* localStorage indisponible : on reste en FR */ }
     })();
   </script>
   <script>
@@ -18,7 +31,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Book an appointment — Academie de Bellefon</title>
+  <title>Prendre rendez-vous — Académie de Bellefon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -584,56 +597,56 @@
 <!-- NAV -->
 <nav>
   <div class="nav-left">
-    <a class="nav-logo" href="index.html"><span class="nav-logo-line">Academie</span><span class="nav-logo-line">de Bellefon</span></a>
-    <a class="nav-signature" href="index.html" aria-label="Back to homepage"><img class="nav-signature-img" src="../signature_Transparent.png" alt="E. de Bellefon signature" /></a>
+    <a class="nav-logo" href="index.html"><span class="nav-logo-line">Académie</span><span class="nav-logo-line">de Bellefon</span></a>
+    <a class="nav-signature" href="index.html" aria-label="Retour à l'accueil"><img class="nav-signature-img" src="signature_Transparent.png" alt="Signature E. de Bellefon" /></a>
   </div>
   <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" />
-  <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
+  <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
     <span></span>
     <span></span>
     <span></span>
   </label>
   <ul class="nav-links">
-    <li><a href="formations.html">Trainings</a></li>
-    <li><a href="rdv.html" class="active">Book an appointment</a></li>
-    <li><a href="../rdv.html" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a></li>
+    <li><a href="formations.html">Formations</a></li>
+    <li><a href="rdv.html" class="active">Prendre RDV</a></li>
+    <li><a href="en/rdv.html" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}">EN</a></li>
   </ul>
 </nav>
 
 <!-- PAGE HEADER -->
 <section class="page-header">
-  <p class="section-label">Book an appointment</p>
-  <h1>Osteopathy & Coaching</h1>
-  <p>Choose the option that matches what you need right now.</p>
+  <p class="section-label">Prendre rendez-vous</p>
+  <h1>Ostéopathie & Coaching</h1>
+  <p>Choisissez la formule qui correspond à votre besoin du moment.</p>
 </section>
 
 <!-- OPTIONS OSTÉOPATHIE -->
 <section class="section options" id="osteopathie">
-  <p class="section-label">Osteopathy</p>
+  <p class="section-label">Ostéopathie</p>
   <div class="options-grid">
     <div class="option-card">
       <span class="option-card-content">
         <svg class="option-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="2"/><rect x="9" y="1" width="6" height="4" rx="1"/><path d="M8 12l3 3 5-6"/></svg>
-        <div class="option-name">Assessment & Treatment</div>
-        <p class="option-desc">A session tailored to your reason for consultation, including a full assessment. A summary of advice is sent to you after the consultation to support you further afterwards.</p>
+        <div class="option-name">Bilan-Traitement</div>
+        <p class="option-desc">Séance adaptée à votre motif de consultation avec bilan complet. Un document Récap'Conseils vous est envoyé après la consultation pour vous accompagner encore après la séance.</p>
       </span>
-      <span class="option-card-photo"><img src="../bilan-traitement-photo.jpg" alt="Assessment & Treatment" /></span>
+      <span class="option-card-photo"><img src="bilan-traitement-photo.jpg" alt="Bilan-Traitement" /></span>
     </div>
     <div class="option-card">
       <span class="option-card-content">
         <svg class="option-icon" viewBox="0 0 24 24"><circle cx="10" cy="4" r="2"/><path d="M7.5 6.3c-1.8.9-2.6 2.9-2 4.9.5 1.7 1.8 2.8 1.8 2.8L6 21h4.2l.8-4.3c2.6.2 4.6-1.2 5-3.6.4-2.1-.6-4.1-2.5-5"/><circle cx="11.5" cy="11.5" r="1" style="fill:var(--gold);stroke:none"/></svg>
-        <div class="option-name">Pre & Postnatal Care</div>
-        <p class="option-desc">Pregnancy is a very intense period of life. We support you through these changes up to delivery... and afterwards, along with your child.</p>
+        <div class="option-name">Périnatalité</div>
+        <p class="option-desc">La grossesse est une périodes de vie très intense. Nous vous accompagnons dans ces changements jusqu'à l'accouchement... et après, ainsi que votre enfant.</p>
       </span>
-      <span class="option-card-photo"><img src="../perinatalite-photo.jpg" alt="Pre & Postnatal Care" /></span>
+      <span class="option-card-photo"><img src="perinatalite-photo.jpg" alt="Périnatalité" /></span>
     </div>
     <div class="option-card">
       <span class="option-card-content">
         <svg class="option-icon" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        <div class="option-name">Sports Follow-up</div>
-        <p class="option-desc">Let's make your wildest projects possible. "When there is a will, there is a way."</p>
+        <div class="option-name">Suivi Sportif</div>
+        <p class="option-desc">Rendons possibles vos projets les plus fous. "When there is a will, there is a way"</p>
       </span>
-      <span class="option-card-photo"><img src="../sportif-photo.jpg" alt="Sports Follow-up" /></span>
+      <span class="option-card-photo"><img src="sportif-photo.jpg" alt="Suivi Sportif" /></span>
     </div>
   </div>
 </section>
@@ -641,15 +654,15 @@
 <!-- COACHING -->
 <section class="section coaching-section" id="coaching">
   <p class="section-label">Coaching</p>
-  <h2 class="section-title">Bespoke support</h2>
-  <p class="section-intro">Coaching is built individually. Your goals, an action plan — let's start the journey.</p>
-  <button type="button" class="btn-coaching js-open-coaching">I’m starting my coaching</button>
+  <h2 class="section-title">Un accompagnement sur mesure</h2>
+  <p class="section-intro">Le coaching se construit individuellement. Vos objectifs, un plan d'action, démarrons l'aventure.</p>
+  <button type="button" class="btn-coaching js-open-coaching">Je commence mon coaching</button>
 </section>
 
 <!-- ADRESSE -->
 <section class="address-section" id="adresse">
   <div class="address-text">
-    <p class="section-label">The practice</p>
+    <p class="section-label">Le cabinet</p>
     <div class="address-line">
       <svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11.5A7 7 0 0112 2a7 7 0 017 7.5C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
       <div class="address-line-text">
@@ -659,7 +672,7 @@
     <div class="address-line">
       <svg viewBox="0 0 24 24"><path d="M12 21c-4.5-3-8-6.5-8-10.5A5.5 5.5 0 0112 6a5.5 5.5 0 018 4.5c0 4-3.5 7.5-8 10.5z"/></svg>
       <div class="address-line-text">
-        <strong>By appointment, 7 days a week.</strong>
+        <strong>Sur rendez-vous, 7 jours/7.</strong>
       </div>
     </div>
   </div>
@@ -676,25 +689,25 @@
 <!-- CTA FINALE -->
 <section class="coaching-cta" id="contact">
   <p class="section-label">Contact</p>
-  <h2 class="section-title">Still have questions?</h2>
-  <p class="section-intro">Get in touch to learn more.</p>
-  <button type="button" class="btn-coaching js-open-contact">Contact us</button>
+  <h2 class="section-title">Encore des questions ?</h2>
+  <p class="section-intro">Contactez-nous pour en savoir davantage.</p>
+  <button type="button" class="btn-coaching js-open-contact">Nous contacter</button>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <a class="footer-logo" href="index.html"> Academie de Bellefon </a>
+  <a class="footer-logo" href="index.html"> Académie de Bellefon </a>
   <span class="footer-logo"> Étretat . Paris . Nice </span>
-  <span class="footer-copy">© 2026 · All rights reserved</span>
+  <span class="footer-copy">© 2026 · Tous droits réservés</span>
 </footer>
 
 <!-- MODAL -->
 <div class="modal-overlay" id="coaching-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
   <div class="modal-box">
-    <button type="button" class="modal-close" id="close-coaching-modal" aria-label="Close">&times;</button>
+    <button type="button" class="modal-close" id="close-coaching-modal" aria-label="Fermer">&times;</button>
     <p class="modal-label">Coaching</p>
-    <h3 class="modal-title" id="modal-title">Let’s get started</h3>
-    <p class="modal-text">To start your coaching, call us directly: we'll take the time to discuss your goal and define the most suitable programme.</p>
+    <h3 class="modal-title" id="modal-title">Commençons ensemble</h3>
+    <p class="modal-text">Pour démarrer votre coaching, appelez-nous directement : nous prendrons le temps d'échanger sur votre objectif pour définir le programme le plus adapté.</p>
     <a class="modal-phone" href="tel:+33621900888">
       <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
       +33 6 21 90 08 88
@@ -705,10 +718,10 @@
 <!-- MODAL CONTACT -->
 <div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
   <div class="modal-box">
-    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Close">&times;</button>
+    <button type="button" class="modal-close" id="close-contact-modal" aria-label="Fermer">&times;</button>
     <p class="modal-label">Contact</p>
-    <h3 class="modal-title" id="contact-modal-title">Ask us</h3>
-    <p class="modal-text"> SMS, WhatsApp, or simply a call.</p>
+    <h3 class="modal-title" id="contact-modal-title">Posez-nous vos questions</h3>
+    <p class="modal-text"> SMS, Whatsapp ou simplement un appel.</p>
     <a class="modal-phone" href="tel:+33621900888">
       <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.4 21 3 13.6 3 4.9c0-.6.4-1 1-1h3.4c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1L6.6 10.8z"/></svg>
       +33 6 21 90 08 88
@@ -719,18 +732,18 @@
 <!-- MODAL OSTÉOPATHIE -->
 <div class="modal-overlay" id="osteo-modal" role="dialog" aria-modal="true" aria-labelledby="osteo-modal-title">
   <div class="modal-box">
-    <button type="button" class="modal-close" id="close-osteo-modal" aria-label="Close">&times;</button>
-    <p class="modal-label">Osteopathy</p>
-    <h3 class="modal-title" id="osteo-modal-title">Assessment & Treatment</h3>
+    <button type="button" class="modal-close" id="close-osteo-modal" aria-label="Fermer">&times;</button>
+    <p class="modal-label">Ostéopathie</p>
+    <h3 class="modal-title" id="osteo-modal-title">Bilan-Traitement</h3>
     <p class="modal-text" id="osteo-modal-text"></p>
     <div class="modal-praticiens">
       <a class="btn-doctolib" href="https://www.doctolib.fr/osteopathe/paris/emmanuel-de-bellefon?pid=practice-463641" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-1 1H5a1 1 0 01-1-1V9h16v8zm0-10H4V7a1 1 0 011-1h14a1 1 0 011 1v1z"/></svg>
-        Book with Emmanuel
+        RDV avec Emmanuel
       </a>
       <a class="btn-doctolib" href="https://www.doctolib.fr/osteopathe/paris/audrey-bucaille?pid=practice-444057" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-1 1H5a1 1 0 01-1-1V9h16v8zm0-10H4V7a1 1 0 011-1h14a1 1 0 011 1v1z"/></svg>
-        Book with Audrey
+        RDV avec Audrey
       </a>
     </div>
   </div>

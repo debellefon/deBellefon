@@ -1,12 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <script>
-    // Cette page est déjà la version anglaise : on mémorise le choix
-    // pour que l'auto-détection ne redirige plus l'utilisateur.
+    // Détection de langue : si le visiteur n'a jamais choisi et que son
+    // navigateur n'est pas configuré en français, on propose la version EN.
     (function () {
-      try { localStorage.setItem('site-lang', 'en'); } catch (e) {}
+      try {
+        var stored = localStorage.getItem('site-lang');
+        if (stored === 'en') {
+          window.location.replace('en/index.html');
+          return;
+        }
+        if (!stored) {
+          var lang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+          if (lang && lang.indexOf('fr') !== 0) {
+            localStorage.setItem('site-lang', 'en');
+            window.location.replace('en/index.html');
+          }
+        }
+      } catch (e) { /* localStorage indisponible : on reste en FR */ }
     })();
   </script>
   <script>
@@ -18,7 +31,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Academie de Bellefon— Performance & Health </title>
+  <title>Académie de Bellefon — Performance & Santé </title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -614,40 +627,41 @@
 <!-- NAV -->
 <nav>
   <div class="nav-left">
-    <a class="nav-logo" href="#"><span class="nav-logo-line">Academie</span><span class="nav-logo-line">de Bellefon</span></a>
-    <a class="nav-signature" href="index.html" aria-label="Back to homepage"><img class="nav-signature-img" src="../signature_Transparent.png" alt="Signature E. de Bellefon" /></a>
+    <a class="nav-logo" href="#"><span class="nav-logo-line">Académie</span><span class="nav-logo-line">de Bellefon</span></a>
+    <a class="nav-signature" href="index.html" aria-label="Retour à l'accueil"><img class="nav-signature-img" src="signature_Transparent.png" alt="Signature E. de Bellefon" /></a>
   </div>
   <input type="checkbox" id="nav-toggle" class="nav-toggle-checkbox" />
-  <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu">
+  <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
     <span></span>
     <span></span>
     <span></span>
   </label>
   <ul class="nav-links">
-    <li><a href="formations.html" class="active">Trainings</a></li>
-    <li><a href="rdv.html">Book an appointment</a></li>
-    <li><a href="../index.html" onclick="try{localStorage.setItem('site-lang','fr')}catch(e){}">FR</a></li>
+    <li><a href="formations.html" class="active">Formations</a></li>
+    <li><a href="rdv.html">Prendre RDV</a></li>
+    <li><a href="en/index.html" onclick="try{localStorage.setItem('site-lang','en')}catch(e){}">EN</a></li>
   </ul>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-logo-wrap">
-    <a class="hero-logo-link" href="formations.html"><img class="hero-logo" src="../LogoCompletEN.png" alt="Blason de la famille de Bellefon" /></a>
+    <a class="hero-logo-link" href="formations.html"><img class="hero-logo" src="LogoComplet.png" alt="Blason de la famille de Bellefon" /></a>
   </div>
-  <a class="hero-eyebrow-top" href="formations.html">Knowledge · Health · Performance</a>
-  <a class="hero-banner-link" href="formations.html"><img class="hero-banner" src="../GHCover.jpg" alt="Academie de Bellefon" /></a>
+  <a class="hero-eyebrow-top" href="formations.html">Connaissance · Santé · Performance</a>
+  <a class="hero-banner-link" href="formations.html"><img class="hero-banner" src="GHCover.jpg" alt="Académie de Bellefon" /></a>
   <div class="hero-text">
     <h1 class="hero-title">
-    Academie <br> <em>de Bellefon</em>
+      Académie<br>
+      <em>de Bellefon</em>
     </h1>
     <p class="hero-sub">
-      A place where osteopathy and coaching give movement its full place back.
+      Un lieu où l'ostéopathie et le coaching redonnent au mouvement toute sa place.
     </p>
     <a class="hero-triad" href="#identite">
       <span class="triad-word">Action</span>
       <span class="triad-sep">·</span>
-      <span class="triad-word">Alignment</span>
+      <span class="triad-word">Alignement</span>
       <span class="triad-sep">·</span>
       <span class="triad-word">Activation</span>
     </a>
@@ -656,26 +670,26 @@
 
 <!-- IDENTITÉ -->
 <section class="section identity" id="identite">
-  <p class="section-label">The practice</p>
-  <h2 class="section-title">A global approach,<br>elite experts</h2>
+  <p class="section-label">Le cabinet</p>
+  <h2 class="section-title">Une approche globale,<br>des experts d'élite</h2>
   <div class="identity-grid">
     <div class="identity-body">
-      <p>Academie de Bellefon brings together osteopaths, coaches and professionals from the most prestigious institutions. Our approach combines clinical rigour, empathy and precision with coaching methods proven at the highest levels of performance.</p>
-      <p>Whether you come for chronic pain, sports preparation, support toward a specific performance goal or otherwise, every session is designed to reveal your full potential — physical, mental and human.</p>
-      <p>We see patients by appointment in Paris, with extended availability to fit your schedule.</p>
+      <p>L'Académie de Bellefon réunit des ostéopathes, coachs et professionnels issus des institutions les plus prestigieuses. Notre approche intègre rigueur clinique, empathie et précision à des méthodes de coaching éprouvées par les plus hauts niveaux de performance.</p>
+      <p>Que vous veniez pour une douleur chronique, une préparation sportive, un accompagnement vers une performance spécifique ou autre, chaque séance est pensée pour révéler votre plein potentiel — physique, mental, et humain.</p>
+      <p>Nous reçevons sur rendez-vous à Paris, avec une disponibilité étendue pour s'adapter à vos contraintes.</p>
     </div>
     <div class="values-col">
       <div class="value-item">
         <div class="value-name">Action</div>
-        <div class="value-desc">Every session leads to a concrete protocol, tailored to your reality.</div>
+        <div class="value-desc">Chaque session débouche sur un protocole concret, adapté à votre réalité.</div>
       </div>
       <div class="value-item">
-        <div class="value-name">Alignment</div>
-        <div class="value-desc">Body, posture and goals reconciled within a coherent vision.</div>
+        <div class="value-name">Alignement</div>
+        <div class="value-desc">Corps, posture et projets réconciliés dans une vision cohérente.</div>
       </div>
       <div class="value-item">
         <div class="value-name">Activation</div>
-        <div class="value-desc">Freeing the resources already within you: Performance & Health — that is our commitment.</div>
+        <div class="value-desc">Libérer les ressources qui sont déjà en vous : Performance & Santé — c'est notre engagement.</div>
       </div>
     </div>
   </div>
@@ -683,37 +697,37 @@
 
 <!-- PRATICIENS -->
 <section class="praticiens" id="praticiens">
-  <p class="section-label" style="color:var(--gold)">Your practitioners</p>
-  <h2 class="section-title">Meet<br>Emmanuel & Audrey</h2>
+  <p class="section-label" style="color:var(--gold)">Vos praticiens</p>
+  <h2 class="section-title">Rencontrez<br>Emmanuel & Audrey</h2>
   <div class="praticiens-grid">
 
     <div class="praticien-card" onclick="location.href='rdv.html'">
-      <img class="praticien-photo" src="../Emmanuel_photo.png" alt="Emmanuel de Bellefon" />
+      <img class="praticien-photo" src="Emmanuel_photo.png" alt="Emmanuel de Bellefon" />
       <div>
-        <div class="praticien-role">Osteopath D.O. & Coach</div>
+        <div class="praticien-role">Ostéopathe D.O. & Coach</div>
         <div class="praticien-name">Emmanuel<br>de Bellefon</div>
       </div>
       <p class="praticien-bio">
-        Osteopath, speaker and stress-management specialist, Emmanuel supports those seeking lasting balance between body, emotions and mind. His unconventional path — from CentraleSupélec to osteopathy, via finance and high diving — feeds a unique approach to human performance and resilience. Attentive, demanding and deeply committed, he helps each person reconnect with their own resources to move forward with more serenity and clarity. His conviction: aligning Body, Heart and Mind opens the way to lasting transformation.
+        Ostéopathe, conférencier et spécialiste de la gestion du stress, Emmanuel accompagne celles et ceux qui souhaitent retrouver un équilibre durable entre le corps, les émotions et le mental. Son parcours atypique, de CentraleSupélec à l'ostéopathie en passant par la finance et le plongeon de haut vol, nourrit une approche unique de la performance humaine et de la résilience. À l'écoute, exigeant et profondément engagé, il aide chacun à retrouver ses ressources pour avancer avec plus de sérénité et de justesse. Sa conviction : l'alignement du Corps, du Cœur et de l'Esprit ouvre la voie à des transformations durables.
       </p>
       <a class="btn-doctolib" href="https://www.doctolib.fr/osteopathe/paris/emmanuel-de-bellefon?pid=practice-463641" target="_blank" rel="noopener" onclick="event.stopPropagation()">
         <svg viewBox="0 0 24 24"><path d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-1 1H5a1 1 0 01-1-1V9h16v8zm0-10H4V7a1 1 0 011-1h14a1 1 0 011 1v1z"/></svg>
-        Book on Doctolib
+        Prendre RDV sur Doctolib
       </a>
     </div>
 
     <div class="praticien-card" onclick="location.href='rdv.html'">
-      <img class="praticien-photo" src="../Audrey_photo.png" alt="Audrey Bucaille" />
+      <img class="praticien-photo" src="Audrey_photo.png" alt="Audrey Bucaille" />
       <div>
-        <div class="praticien-role">Osteopath D.O. & Coach</div>
-        <div class="praticien-name">Audrey<br>Bucaille de Bellefon</div>
+        <div class="praticien-role">Ostéopathe D.O. & Coach</div>
+        <div class="praticien-name">Audrey<br>Bucaille (de Bellefon) </div>
       </div>
       <p class="praticien-bio">
-        Osteopath and sports coach, Audrey supports those seeking a freer, stronger body in lasting balance. She relies on a holistic approach, built on thousands of hours of coaching and solid clinical experience. Her attentiveness, gentleness and precise analysis allow her to offer fully personalised support. Her conviction is simple: life is movement. By restoring the body's mobility, everyone rediscovers the pleasure of moving, breathing and living fully.
+        Ostéopathe et coach sportif, Audrey accompagne celles et ceux qui souhaitent retrouver un corps plus libre, plus fort et durablement en équilibre. Elle s'appuie sur une approche globale, nourrie par plusieurs milliers d'heures de coaching et une solide expérience clinique. Son écoute, sa douceur et la précision de son analyse lui permettent de proposer un accompagnement entièrement personnalisé. Sa conviction est simple : la vie, c'est le mouvement. En redonnant au corps sa mobilité, chacun retrouve le plaisir de bouger, de respirer et de vivre pleinement.
       </p>
       <a class="btn-doctolib" href="https://www.doctolib.fr/osteopathe/paris/audrey-bucaille?pid=practice-444057" target="_blank" rel="noopener" onclick="event.stopPropagation()">
         <svg viewBox="0 0 24 24"><path d="M19 4H5a3 3 0 00-3 3v10a3 3 0 003 3h14a3 3 0 003-3V7a3 3 0 00-3-3zm1 13a1 1 0 01-1 1H5a1 1 0 01-1-1V9h16v8zm0-10H4V7a1 1 0 011-1h14a1 1 0 011 1v1z"/></svg>
-        Book on Doctolib
+        Prendre RDV sur Doctolib
       </a>
     </div>
 
@@ -722,8 +736,8 @@
 
 <!-- AVIS GOOGLE -->
 <section class="reviews" id="avis">
-  <p class="section-label">Trusted by our patients</p>
-  <h2 class="section-title">Google Reviews</h2>
+  <p class="section-label">La confiance de nos patients</p>
+  <h2 class="section-title">Avis Google</h2>
   <div class="reviews-grid">
 
     <div class="review-card">
@@ -735,10 +749,10 @@
         <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
       </div>
       <div class="review-name">Emmanuel de Bellefon</div>
-      <p class="review-sub">See the reviews left by Emmanuel's patients.</p>
+      <p class="review-sub">Découvrez les avis laissés par les patients d'Emmanuel.</p>
       <a class="btn-google" href="https://share.google/V1zJ8mzRy5zAVcDgC" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.26 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.85A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 015.5 12c0-.73.13-1.43.34-2.09V7.06H2.18A11 11 0 001 12c0 1.77.42 3.45 1.18 4.94l3.66-2.85z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 00-9.82 6.06l3.66 2.85C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
-        See reviews
+        Voir les avis
       </a>
     </div>
 
@@ -751,10 +765,10 @@
         <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
       </div>
       <div class="review-name">Audrey Bucaille</div>
-      <p class="review-sub">See the reviews left by Audrey's patients.</p>
+      <p class="review-sub">Découvrez les avis laissés par les patients d'Audrey.</p>
       <a class="btn-google" href="https://share.google/6ex4dUz8tERPKVhJ5" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.26 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.85A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.84 14.09A6.6 6.6 0 015.5 12c0-.73.13-1.43.34-2.09V7.06H2.18A11 11 0 001 12c0 1.77.42 3.45 1.18 4.94l3.66-2.85z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1a11 11 0 00-9.82 6.06l3.66 2.85C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
-        See reviews
+        Voir les avis
       </a>
     </div>
 
@@ -764,38 +778,38 @@
 <!-- PODCAST -->
 <section class="podcast" id="podcast">
   <div class="podcast-text">
-    <p class="section-label">The practice's podcast</p>
+    <p class="section-label">Le podcast du cabinet</p>
     <h2 class="section-title"><em>Mon Corps Est Un Trésor</em></h2>
-    <p class="podcast-sub">Insights on performance, health and movement turned into a podcast — listen without moderation.</p>
+    <p class="podcast-sub">Quelques éléments sur la performance, la santé et le mouvement convertis en podcast, à écouter sans modération.</p>
   </div>
   <div class="podcast-buttons">
     <a class="btn-spotify" href="https://open.spotify.com/show/1zqzVpo3P5uRbv8AiAiDcP?si=e3012b38e3034592" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.68-6.36-2.10-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.14 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.24 1.2zm.12-3.42C15.3 8.28 8.76 8.04 5.04 9.18c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.32-1.32 11.52-1.02 15.84 1.5.54.3.72 1.02.42 1.56-.3.42-1.02.6-1.56.3z"/></svg>
-      Listen on Spotify
+      Écouter sur Spotify
     </a>
     <a class="btn-apple" href="https://podcasts.apple.com/fr/podcast/mon-corps-est-un-tr%C3%A9sor/id1859935000" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 4.8c2.87 0 5.2 2.33 5.2 5.2 0 1.99-1.12 3.72-2.77 4.59.03.22.05.44.05.67 0 2.65-1.98 4.84-4.48 5.15v-2.02c1.39-.3 2.43-1.54 2.43-3.02 0-.13-.01-.26-.03-.39-.98.5-2.09.79-3.27.79-1.18 0-2.29-.29-3.27-.79-.02.13-.03.26-.03.39 0 1.48 1.04 2.72 2.43 3.02v2.02c-2.5-.31-4.48-2.5-4.48-5.15 0-.23.02-.45.05-.67C4.92 13.72 3.8 11.99 3.8 10c0-2.87 2.33-5.2 5.2-5.2h3zm-1.5 2.6a2.6 2.6 0 100 5.2 2.6 2.6 0 000-5.2z"/></svg>
-      Listen on Apple Podcasts
+      Écouter sur Apple Podcasts
     </a>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-section" id="rdv">
-  <p class="section-label">Your first session</p>
-  <h2 class="section-title">Ready to take action?</h2>
-  <p class="cta-sub">Book your initial full osteopathic assessment directly online, with no waiting.</p>
+  <p class="section-label">Votre première séance</p>
+  <h2 class="section-title">Prêt à passer à l'action ?</h2>
+  <p class="cta-sub">Réservez directement en ligne votre bilan ostéopathique complet initial, sans attente.</p>
   <div class="cta-buttons">
-    <a class="btn-primary" href="https://www.doctolib.fr/osteopathe/paris/emmanuel-de-bellefon?pid=practice-463641" target="_blank" rel="noopener">Book with Emmanuel</a>
-    <a class="btn-primary" href="https://www.doctolib.fr/osteopathe/paris/audrey-bucaille?pid=practice-444057" target="_blank" rel="noopener">Book with Audrey</a>
+    <a class="btn-primary" href="https://www.doctolib.fr/osteopathe/paris/emmanuel-de-bellefon?pid=practice-463641" target="_blank" rel="noopener">RDV avec Emmanuel</a>
+    <a class="btn-primary" href="https://www.doctolib.fr/osteopathe/paris/audrey-bucaille?pid=practice-444057" target="_blank" rel="noopener">RDV avec Audrey</a>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <a class="footer-logo" href="index.html"> Academie de Bellefon </a>
+  <a class="footer-logo" href="index.html"> Académie de Bellefon </a>
   <span class="footer-logo"> Étretat . Paris . Nice </span>
-  <span class="footer-copy">© 2026 · All rights reserved</span>
+  <span class="footer-copy">© 2026 · Tous droits réservés</span>
 </footer>
 
 <script>
